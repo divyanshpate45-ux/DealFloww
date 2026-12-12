@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DealFlow — Smart B2B Business Matchmaking Platform</title>
+    <meta
+      name="description"
+      content="AI-powered two-sided B2B business matchmaking platform with hard-constraint verification, transparent weighted scoring, reverse lead discovery, and deal pipeline management."
+    />
+    <meta property="og:title" content="DealFlow — Smart B2B Business Matchmaking Platform" />
+    <meta
+      property="og:description"
+      content="AI-powered two-sided B2B business matchmaking platform with hard-constraint verification, transparent weighted scoring, reverse lead discovery, and deal pipeline management."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Drawer Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Dark Navy Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <a href="#dashboard" class="brand-link" data-nav="dashboard">
+            <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="#4F46E5" />
+              <path d="M7.5 10.5H15.5C18.2614 10.5 20.5 12.7386 20.5 15.5V15.5C20.5 18.2614 18.2614 20.5 15.5 20.5H7.5V10.5Z" stroke="#FFFFFF" stroke-width="2" />
+              <path d="M12.5 7.5H20.5V12.5" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-name">DealFlow</span>
+          </a>
+          <button type="button" id="close-sidebar-btn" class="icon-btn sidebar-close-btn" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-group">
+            <button type="button" class="nav-item active" data-nav="dashboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="matches">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              <span>Find Matches</span>
+              <span id="nav-count-matches" class="nav-count">0</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="reverse">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              <span>Reverse Leads</span>
+              <span id="nav-count-reverse" class="nav-count">0</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="connections">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Connections</span>
+              <span id="nav-count-connections" class="nav-count">0</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+              <span>Company Profile</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="feed">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+              <span>Opportunity Feed</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="pipeline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="14" x="3" y="5" rx="1"/><rect width="6" height="10" x="9" y="5" rx="1"/><rect width="6" height="16" x="15" y="5" rx="1"/></svg>
+              <span>Deal Pipeline</span>
+              <span id="nav-count-pipeline" class="nav-count">0</span>
+            </button>
+          </div>
+
+          <div class="nav-divider"></div>
+
+          <div class="nav-group">
+            <button type="button" class="nav-item" data-nav="metrics">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Metrics &amp; Algorithm</span>
+            </button>
+
+            <button type="button" class="nav-item" data-nav="pricing">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              <span>Pricing Plans</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="active-account-box">
+            <div class="account-meta-row">
+              <span class="account-label">Active Workspace</span>
+              <span id="sidebar-plan-label" class="account-plan">Pro Demo</span>
+            </div>
+            <div id="sidebar-company-name" class="account-name">Sharma Foods</div>
+            <div id="sidebar-company-sub" class="account-sub">Food Processing · Bhopal</div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" id="sidebar-reset-btn" class="sidebar-link-btn" style="margin-top:0;">Reset Demo</button>
+              <button type="button" id="sidebar-export-btn" class="sidebar-link-btn" style="margin-top:0;">Download 3 Files</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="open-sidebar-btn" class="icon-btn mobile-menu-btn" aria-label="Open navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+            <div class="breadcrumb" aria-label="Breadcrumb">
+              <span class="breadcrumb-root">DealFlow</span>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span id="topbar-page-title" class="breadcrumb-current">Dashboard</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <label class="perspective-control" for="active-company-select">
+              <span class="perspective-label">Viewing as</span>
+              <select id="active-company-select" class="perspective-select" aria-label="Switch active company perspective"></select>
+            </label>
+            <button type="button" id="topbar-intake-btn" class="btn btn-primary">New Requirement</button>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content" tabindex="-1">
+          <!-- Dynamic view container rendered by script.js -->
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-root" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog" id="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="modal-title" class="modal-title">Details</h2>
+            <p id="modal-subtitle" class="modal-subtitle"></p>
+          </div>
+          <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
